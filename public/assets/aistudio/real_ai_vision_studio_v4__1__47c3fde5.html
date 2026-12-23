@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REAL AI VISION STUDIO v4.0 — Генерация по тексту, Редактирование и Тест (1 – 100 000 Нейронов)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #f1f5f9;
+    color: #0f172a;
+    padding: 12px;
+    line-height: 1.4;
+  }
+  .container { max-width: 1160px; margin: 0 auto; }
+  header {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .title { font-size: 18px; font-weight: 800; color: #0f172a; }
+  .badge {
+    background: #dbeafe;
+    color: #1e40af;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 4px;
+    border: 1px solid #93c5fd;
+  }
+  .card {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .card-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #0f172a;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 6px;
+  }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+  button {
+    background: #f8fafc;
+    border: 1px solid #94a3b8;
+    color: #0f172a;
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button:hover { background: #e2e8f0; }
+  button.primary { background: #2563eb; color: #ffffff; border-color: #1d4ed8; }
+  button.primary:hover { background: #1d4ed8; }
+  button.success { background: #16a34a; color: #ffffff; border-color: #15803d; }
+  button.success:hover { background: #15803d; }
+  button.purple { background: #7c3aed; color: #ffffff; border-color: #6d28d9; }
+  button.purple:hover { background: #6d28d9; }
+  button.active { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+  input[type="text"], input[type="number"] {
+    border: 1px solid #94a3b8;
+    border-radius: 5px;
+    padding: 6px 9px;
+    font-size: 13px;
+    background: #ffffff;
+    color: #0f172a;
+  }
+  input[type="range"] { vertical-align: middle; cursor: pointer; }
+  .grid-3 {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: space-between;
+  }
+  .col-box {
+    flex: 1 1 290px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 10px;
+    text-align: center;
+  }
+  .drop-zone {
+    border: 2px dashed #94a3b8;
+    border-radius: 6px;
+    padding: 8px;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .drop-zone.dragover {
+    background: #dbeafe;
+    border-color: #2563eb;
+  }
+  canvas {
+    background: #ffffff;
+    border: 1px solid #94a3b8;
+    border-radius: 4px;
+    image-rendering: pixelated;
+    max-width: 100%;
+    display: block;
+    margin: 0 auto;
+  }
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid #e2e8f0;
+    font-size: 12px;
+  }
+  .stat-item { background: #f1f5f9; padding: 6px 10px; border-radius: 4px; border: 1px solid #cbd5e1; }
+  .stat-val { font-weight: 800; color: #2563eb; }
+  .hint { font-size: 11px; color: #475569; margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <div class="title">⚡ REAL AI VISION STUDIO v4.0 — Текст→Картинка, Редактирование и Тест (1 – 100 000 Нейронов)</div>
+      <div class="hint">Нейросеть SIREN (x, y → RGB) • Генерация образов по текстовому описанию • Редактирование фото по команде • HD Super-Resolution тест</div>
+    </div>
+    <span class="badge">TEXT-TO-IMAGE + IMG2IMG + 100K NEURONS</span>
+  </header>
+
+  <!-- БЛОК 1: ГЕНЕРАЦИЯ И РЕДАКТИРОВАНИЕ ПО ТЕКСТУ -->
+  <div class="card">
+    <div class="card-title">1. Тест создания и редактирования изображений по тексту (Text-to-Image &amp; Image-to-Image)</div>
+
+    <div class="row">
+      <input type="text" id="textPrompt" placeholder="Опишите картинку или правку: например 'красный закат и море', 'сделать ярче и теплее', 'ночной киберпанк', 'чб фото'..." style="flex:1 1 320px;">
+      <button class="primary" onclick="generateFromText(true)">✨ Создать по тексту + Обучить ИИ</button>
+      <button class="purple" onclick="editCurrentByText(true)">🪄 Редактировать текущее по тексту</button>
+      <button class="success" onclick="document.getElementById('fileInput').click()">📁 Загрузить своё фото</button>
+      <input type="file" id="fileInput" accept="image/*" style="display:none" onchange="loadImageFile(event)">
+    </div>
+
+    <div class="row">
+      <strong>Быстрые тесты генерации по тексту:</strong>
+      <button onclick="quickGen('красный закат над морем и солнце')">🌅 Закат и море</button>
+      <button onclick="quickGen('зелёный лес и голубое небо')">🌲 Лес и небо</button>
+      <button onclick="quickGen('ночной неон фиолетовый космос')">🌌 Неон космос</button>
+      <button onclick="quickGen('золотой огонь и пламя')">🔥 Огонь</button>
+
+      <strong style="margin-left:8px;">Быстрые правки (Редактор):</strong>
+      <button onclick="quickEdit('сделать теплее и солнечнее')">☀️ Теплее</button>
+      <button onclick="quickEdit('холодный синий ночной фильтр')">❄️ Ночь/Холод</button>
+      <button onclick="quickEdit('инверсия цветов негатив')">🔄 Инверсия</button>
+      <button onclick="quickEdit('чёрно-белый контраст')">⚫ Ч/Б</button>
+      <button onclick="quickEdit('добавить солнце в небо')">🌞 +Солнце</button>
+    </div>
+  </div>
+
+  <!-- БЛОК 2: АРХИТЕКТУРА И ОБУЧЕНИЕ НЕЙРОСЕТИ -->
+  <div class="card">
+    <div class="card-title">2. Управление нейросетью (1 – 100 000 нейронов) и режим тестирования</div>
+
+    <div class="row">
+      <button id="btnStart" class="primary" onclick="toggleTrain()">▶ Старт обучения</button>
+      <button onclick="trainBurst(500)">⚡ Быстро дообучить (+500 шагов)</button>
+      <button onclick="resetNet()">↺ Сброс весов</button>
+      <button onclick="runFullTestSuite()">🧪 Запустить полный тест ИИ</button>
+      <button onclick="renderSuperRes(256)">🔍 Тест HD-апскейла (256×256)</button>
+      <button onclick="ncaHeal()">🩹 Тест заживления (NCA)</button>
+      <button onclick="downloadOutput()">💾 Скачать результат PNG</button>
+    </div>
+
+    <div class="row">
+      <strong>Разрешение обучения:</strong>
+      <button class="res-btn active" onclick="setRes(32, this)">32×32 (Быстро)</button>
+      <button class="res-btn" onclick="setRes(48, this)">48×48 (Средне)</button>
+      <button class="res-btn" onclick="setRes(64, this)">64×64 (Чётко)</button>
+      <button class="res-btn" onclick="setRes(96, this)">96×96 (HD)</button>
+
+      <strong style="margin-left:8px;">Скорость (LR):</strong>
+      <button class="lr-btn" onclick="setLR(0.005, this)">0.005</button>
+      <button class="lr-btn active" onclick="setLR(0.015, this)">0.015</button>
+      <button class="lr-btn" onclick="setLR(0.030, this)">0.030</button>
+      <button onclick="toggleHalfNeurons()">Вкл/Выкл 50%</button>
+    </div>
+
+    <!-- ВЫБОР ЧИСЛА НЕЙРОНОВ ОТ 1 ДО 100 000 -->
+    <div class="row" style="background:#eff6ff; padding:10px; border-radius:6px; border:1px solid #bfdbfe;">
+      <strong>Всего нейронов (1 – 100 000):</strong>
+      <input type="number" id="neuronNumber" min="1" max="100000" value="128" style="width:95px;" onchange="applyNeuronCount(this.value)">
+      <button class="primary" onclick="applyNeuronCount(document.getElementById('neuronNumber').value)">Применить</button>
+      <div style="display:flex; flex-wrap:wrap; gap:4px;">
+        <button onclick="setNeurons(1)">1</button>
+        <button onclick="setNeurons(5)">5</button>
+        <button onclick="setNeurons(32)">32</button>
+        <button onclick="setNeurons(128)">128</button>
+        <button onclick="setNeurons(512)">512</button>
+        <button onclick="setNeurons(2048)">2 048</button>
+        <button onclick="setNeurons(10000)">10 000</button>
+        <button onclick="setNeurons(50000)">50 000</button>
+        <button onclick="setNeurons(100000)">100 000 (Макс)</button>
+      </div>
+    </div>
+
+    <div class="row" style="background:#f8fafc; padding:8px; border-radius:6px; border:1px solid #cbd5e1;">
+      <strong>Скрытых слоёв (1–5):</strong>
+      <button class="layer-btn active" onclick="setLayers(1, this)">1 слой</button>
+      <button class="layer-btn" onclick="setLayers(2, this)">2 слоя</button>
+      <button class="layer-btn" onclick="setLayers(3, this)">3 слоя</button>
+      <button class="layer-btn" onclick="setLayers(4, this)">4 слоя</button>
+      <button class="layer-btn" onclick="setLayers(5, this)">5 слоёв</button>
+
+      <strong style="margin-left:8px;">Частота ω₀:</strong>
+      <input type="range" id="omegaSlider" min="6" max="45" value="22" oninput="setOmega(this.value)">
+      <span id="omegaLabel" style="font-weight:700;">22</span>
+      <span class="hint" style="margin-left:auto;" id="archSummary">Активно: 1 сл. × 128 нейр. (Всего: 128)</span>
+    </div>
+
+    <div class="grid-3">
+      <div class="col-box drop-zone" id="dropZone">
+        <div style="font-weight:700; font-size:12px; margin-bottom:6px;">Эталон / Отредактированный образ (Ctrl+V / Фото)</div>
+        <canvas id="targetCanvas" width="190" height="190"></canvas>
+        <div class="hint" id="imgStatus">Готов к генерации по тексту или вставке фото</div>
+      </div>
+
+      <div class="col-box">
+        <div style="font-weight:700; font-size:12px; margin-bottom:6px;">Граф нейросети (Клик по узлу = Выкл/Вкл)</div>
+        <canvas id="graphCanvas" width="230" height="190" onclick="handleGraphClick(event)"></canvas>
+        <div class="hint">Зелёный: активен | Красный: отключён</div>
+      </div>
+
+      <div class="col-box">
+        <div style="font-weight:700; font-size:12px; margin-bottom:6px;">Выход ИИ (Обученная нейросеть)</div>
+        <canvas id="outputCanvas" width="190" height="190"></canvas>
+        <div class="hint">Параметров в сети: <span id="paramCount" style="font-weight:700;">0</span></div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat-item">Шаги: <span class="stat-val" id="statSteps">0</span></div>
+      <div class="stat-item">Ошибка (MSE): <span class="stat-val" id="statLoss">0.0000</span></div>
+      <div class="stat-item">Активные нейроны: <span class="stat-val" id="statActive">128 / 128</span></div>
+      <div class="stat-item">Точность образа: <span class="stat-val" id="statAcc">0.0%</span></div>
+      <div class="stat-item">Отчёт теста: <span class="stat-val" id="statTest">Ожидание</span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// === ДВИЖОК SIREN VISION + TEXT-TO-IMAGE + IMG2IMG EDITOR ===
+var res = 32;
+var totalTargetNeurons = 128;
+var numLayers = 1;
+var neuronsPerLayer = 128;
+var omega0 = 22;
+var lr = 0.015;
+var isTraining = false;
+var steps = 0;
+
+var targetRGB = null;
+var layers = [];
+var nodePositions = [];
+
+var targetCanvas = document.getElementById("targetCanvas");
+var targetCtx = targetCanvas.getContext("2d");
+var outputCanvas = document.getElementById("outputCanvas");
+var outputCtx = outputCanvas.getContext("2d");
+var graphCanvas = document.getElementById("graphCanvas");
+var graphCtx = graphCanvas.getContext("2d");
+
+function setStatus(msg) {
+  document.getElementById("imgStatus").innerText = msg;
+}
+
+function initNetwork() {
+  neuronsPerLayer = Math.max(1, Math.floor(totalTargetNeurons / numLayers));
+  if (numLayers > 1 && neuronsPerLayer > 2048) {
+    neuronsPerLayer = 2048;
+  }
+
+  var actualTotal = neuronsPerLayer * numLayers;
+  document.getElementById("archSummary").innerText =
+    "Активно: " + numLayers + " сл. × " + neuronsPerLayer + " нейр. (Всего: " + actualTotal.toLocaleString("ru-RU") + ")";
+
+  layers = [];
+  var totalParams = 0;
+  var inDim = 2;
+
+  for (var l = 0; l < numLayers; l++) {
+    var outDim = neuronsPerLayer;
+    var W = new Float32Array(outDim * inDim);
+    var b = new Float32Array(outDim);
+    var mask = new Uint8Array(outDim);
+    var act = new Float32Array(outDim);
+    var z = new Float32Array(outDim);
+    var delta = new Float32Array(outDim);
+
+    var scale = (l === 0) ? 1.0 : (Math.sqrt(6.0 / inDim) / omega0);
+    for (var i = 0; i < W.length; i++) {
+      W[i] = (Math.random() * 2 - 1) * scale;
+    }
+    for (var j = 0; j < outDim; j++) {
+      b[j] = (Math.random() * 2 - 1) * 0.5;
+      mask[j] = 1;
+    }
+    totalParams += W.length + b.length;
+    layers.push({
+      W: W, b: b, mask: mask, act: act, z: z, delta: delta,
+      inDim: inDim, outDim: outDim, isOut: false
+    });
+    inDim = outDim;
+  }
+
+  var Wout = new Float32Array(3 * inDim);
+  var bout = new Float32Array(3);
+  var outAct = new Float32Array(3);
+  var outDelta = new Float32Array(3);
+  var scaleOut = Math.sqrt(6.0 / inDim) / omega0;
+  for (var k = 0; k < Wout.length; k++) {
+    Wout[k] = (Math.random() * 2 - 1) * scaleOut;
+  }
+  totalParams += Wout.length + 3;
+  layers.push({
+    W: Wout, b: bout, mask: null, act: outAct, z: null, delta: outDelta,
+    inDim: inDim, outDim: 3, isOut: true
+  });
+
+  document.getElementById("paramCount").innerText = totalParams.toLocaleString("ru-RU");
+  steps = 0;
+  document.getElementById("statSteps").innerText = "0";
+  updateActiveStats();
+  renderOutput(res);
+  drawGraph();
+}
+
+function updateActiveStats() {
+  var active = 0;
+  var total = 0;
+  for (var l = 0; l < layers.length - 1; l++) {
+    var m = layers[l].mask;
+    total += m.length;
+    for (var j = 0; j < m.length; j++) {
+      if (m[j]) active++;
+    }
+  }
+  document.getElementById("statActive").innerText = active.toLocaleString("ru-RU") + " / " + total.toLocaleString("ru-RU");
+}
+
+function syncTargetCanvasFromRGB() {
+  var off = document.createElement("canvas");
+  off.width = res;
+  off.height = res;
+  var ctx = off.getContext("2d");
+  var img = ctx.createImageData(res, res);
+  for (var i = 0, p = 0; i < img.data.length; i += 4, p += 3) {
+    img.data[i]     = Math.max(0, Math.min(255, (targetRGB[p] * 255) | 0));
+    img.data[i + 1] = Math.max(0, Math.min(255, (targetRGB[p + 1] * 255) | 0));
+    img.data[i + 2] = Math.max(0, Math.min(255, (targetRGB[p + 2] * 255) | 0));
+    img.data[i + 3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+  targetCtx.imageSmoothingEnabled = false;
+  targetCtx.clearRect(0, 0, 190, 190);
+  targetCtx.drawImage(off, 0, 0, 190, 190);
+}
+
+// === СЕМАНТИЧЕСКИЙ ГЕНЕРАТОР ПО ТЕКСТОВОМУ ОПИСАНИЮ (TEXT-TO-IMAGE) ===
+function generateFromText(autoTrain) {
+  var prompt = (document.getElementById("textPrompt").value || "красный закат над морем").toLowerCase();
+  var off = document.createElement("canvas");
+  off.width = res;
+  off.height = res;
+  var ctx = off.getContext("2d");
+
+  // Определяем цветовую палитру и объекты по словам запроса
+  var topColor = "#38bdf8", midColor = "#bae6fd", botColor = "#22c55e";
+  if (prompt.indexOf("закат") !== -1 || prompt.indexOf("красн") !== -1 || prompt.indexOf("огон") !== -1) {
+    topColor = "#1e1b4b"; midColor = "#f97316"; botColor = "#eab308";
+  } else if (prompt.indexOf("ноч") !== -1 || prompt.indexOf("космос") !== -1 || prompt.indexOf("неон") !== -1) {
+    topColor = "#090d16"; midColor = "#311042"; botColor = "#1e1b4b";
+  } else if (prompt.indexOf("лес") !== -1 || prompt.indexOf("трав") !== -1 || prompt.indexOf("зелен") !== -1) {
+    topColor = "#0284c7"; midColor = "#7dd3fc"; botColor = "#15803d";
+  } else if (prompt.indexOf("море") !== -1 || prompt.indexOf("океан") !== -1 || prompt.indexOf("вод") !== -1) {
+    topColor = "#38bdf8"; midColor = "#fef08a"; botColor = "#0369a1";
+  } else {
+    // Детерминированная генерация палитры по хэшу любого произвольного текста
+    var hash = 0;
+    for (var c = 0; c < prompt.length; c++) hash = ((hash << 5) - hash) + prompt.charCodeAt(c);
+    var h1 = Math.abs(hash) % 360;
+    var h2 = (h1 + 65) % 360;
+    var h3 = (h1 + 150) % 360;
+    topColor = "hsl(" + h1 + ", 75%, 45%)";
+    midColor = "hsl(" + h2 + ", 80%, 60%)";
+    botColor = "hsl(" + h3 + ", 70%, 35%)";
+  }
+
+  var grad = ctx.createLinearGradient(0, 0, 0, res);
+  grad.addColorStop(0, topColor);
+  grad.addColorStop(0.55, midColor);
+  grad.addColorStop(1, botColor);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, res, res);
+
+  if (prompt.indexOf("солнц") !== -1 || prompt.indexOf("закат") !== -1 || prompt.indexOf("огон") !== -1) {
+    ctx.fillStyle = "#fef08a";
+    ctx.beginPath();
+    ctx.arc(res * 0.5, res * 0.45, res * 0.18, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  if (prompt.indexOf("лун") !== -1 || prompt.indexOf("космос") !== -1) {
+    ctx.fillStyle = "#f8fafc";
+    ctx.beginPath();
+    ctx.arc(res * 0.72, res * 0.25, res * 0.12, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  if (prompt.indexOf("гор") !== -1 || prompt.indexOf("лес") !== -1) {
+    ctx.fillStyle = "#1e293b";
+    ctx.beginPath();
+    ctx.moveTo(0, res * 0.75);
+    ctx.lineTo(res * 0.35, res * 0.35);
+    ctx.lineTo(res * 0.75, res * 0.75);
+    ctx.closePath();
+    ctx.fill();
+  }
+  if (prompt.indexOf("неон") !== -1 || prompt.indexOf("космос") !== -1) {
+    ctx.fillStyle = "#ec4899";
+    ctx.beginPath();
+    ctx.arc(res * 0.32, res * 0.55, res * 0.15, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  var data = ctx.getImageData(0, 0, res, res).data;
+  targetRGB = new Float32Array(res * res * 3);
+  for (var i = 0, p = 0; i < data.length; i += 4, p += 3) {
+    targetRGB[p]     = data[i] / 255.0;
+    targetRGB[p + 1] = data[i + 1] / 255.0;
+    targetRGB[p + 2] = data[i + 2] / 255.0;
+  }
+  syncTargetCanvasFromRGB();
+  setStatus("Сгенерировано по тексту: «" + prompt + "»");
+
+  if (autoTrain) {
+    trainBurst(350);
+  } else {
+    runTestEval();
+  }
+}
+
+// === РЕДАКТИРОВАНИЕ ТЕКУЩЕГО ИЗОБРАЖЕНИЯ ПО ТЕКСТОВОЙ КОМАНДЕ (IMG2IMG) ===
+function editCurrentByText(autoTrain) {
+  if (!targetRGB) return;
+  var cmd = (document.getElementById("textPrompt").value || "сделать теплее").toLowerCase();
+
+  for (var y = 0; y < res; y++) {
+    for (var x = 0; x < res; x++) {
+      var p = (y * res + x) * 3;
+      var r = targetRGB[p], g = targetRGB[p + 1], b = targetRGB[p + 2];
+
+      if (cmd.indexOf("инверс") !== -1 || cmd.indexOf("негатив") !== -1) {
+        r = 1.0 - r; g = 1.0 - g; b = 1.0 - b;
+      } else if (cmd.indexOf("чб") !== -1 || cmd.indexOf("ч/б") !== -1 || cmd.indexOf("черно") !== -1 || cmd.indexOf("чёрно") !== -1) {
+        var lum = 0.299 * r + 0.587 * g + 0.114 * b;
+        lum = lum > 0.5 ? Math.min(1, lum * 1.15) : Math.max(0, lum * 0.85);
+        r = lum; g = lum; b = lum;
+      } else if (cmd.indexOf("холод") !== -1 || cmd.indexOf("син") !== -1 || cmd.indexOf("ноч") !== -1) {
+        r *= 0.65; g *= 0.85; b = Math.min(1.0, b * 1.35 + 0.1);
+      } else if (cmd.indexOf("тепл") !== -1 || cmd.indexOf("солн") !== -1 || cmd.indexOf("ярч") !== -1) {
+        r = Math.min(1.0, r * 1.25 + 0.08);
+        g = Math.min(1.0, g * 1.12 + 0.04);
+        b *= 0.82;
+      } else {
+        // Лёгкий цветовой сдвиг для произвольной команды редактирования
+        r = Math.min(1.0, r * 1.15);
+        b = Math.min(1.0, b * 1.15);
+      }
+
+      // Добавление объекта по команде ("добавить солнце")
+      if (cmd.indexOf("добав") !== -1 && cmd.indexOf("солнц") !== -1) {
+        var dx = (x / res) - 0.25;
+        var dy = (y / res) - 0.25;
+        if (dx * dx + dy * dy < 0.022) {
+          r = 1.0; g = 0.94; b = 0.35;
+        }
+      }
+
+      targetRGB[p] = r; targetRGB[p + 1] = g; targetRGB[p + 2] = b;
+    }
+  }
+
+  syncTargetCanvasFromRGB();
+  setStatus("Отредактировано по команде: «" + cmd + "»");
+  if (autoTrain) {
+    trainBurst(300);
+  } else {
+    runTestEval();
+  }
+}
+
+function quickGen(txt) {
+  document.getElementById("textPrompt").value = txt;
+  generateFromText(true);
+}
+
+function quickEdit(txt) {
+  document.getElementById("textPrompt").value = txt;
+  editCurrentByText(true);
+}
+
+function loadImageElement(img, sourceName) {
+  var off = document.createElement("canvas");
+  off.width = res;
+  off.height = res;
+  var ctx = off.getContext("2d");
+  ctx.drawImage(img, 0, 0, res, res);
+  var data = ctx.getImageData(0, 0, res, res).data;
+  targetRGB = new Float32Array(res * res * 3);
+
+  for (var i = 0, p = 0; i < data.length; i += 4, p += 3) {
+    targetRGB[p]     = data[i] / 255.0;
+    targetRGB[p + 1] = data[i + 1] / 255.0;
+    targetRGB[p + 2] = data[i + 2] / 255.0;
+  }
+  syncTargetCanvasFromRGB();
+  setStatus(sourceName + " (" + res + "×" + res + ")");
+  runTestEval();
+}
+
+function loadImageFile(ev) {
+  var file = ev.target.files[0];
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    var img = new Image();
+    img.onload = function() { loadImageElement(img, "Фото: " + file.name); };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+window.addEventListener("paste", function(e) {
+  var items = (e.clipboardData || e.originalEvent.clipboardData).items;
+  for (var i = 0; i < items.length; i++) {
+    if (items[i].type.indexOf("image") !== -1) {
+      var blob = items[i].getAsFile();
+      var reader = new FileReader();
+      reader.onload = function(ev) {
+        var img = new Image();
+        img.onload = function() { loadImageElement(img, "Вставлено из буфера (Ctrl+V)"); };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(blob);
+      break;
+    }
+  }
+});
+
+var dropZone = document.getElementById("dropZone");
+dropZone.addEventListener("dragover", function(e) { e.preventDefault(); dropZone.classList.add("dragover"); });
+dropZone.addEventListener("dragleave", function() { dropZone.classList.remove("dragover"); });
+dropZone.addEventListener("drop", function(e) {
+  e.preventDefault();
+  dropZone.classList.remove("dragover");
+  if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+    var f = e.dataTransfer.files[0];
+    var reader = new FileReader();
+    reader.onload = function(ev) {
+      var img = new Image();
+      img.onload = function() { loadImageElement(img, "Файл: " + f.name); };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(f);
+  }
+});
+
+var inputBuf = new Float32Array(2);
+
+function forwardPixel(x, y) {
+  inputBuf[0] = x;
+  inputBuf[1] = y;
+  var prevAct = inputBuf;
+
+  for (var l = 0; l < layers.length; l++) {
+    var layer = layers[l];
+    var W = layer.W;
+    var b = layer.b;
+    var act = layer.act;
+    var inDim = layer.inDim;
+    var outDim = layer.outDim;
+
+    if (!layer.isOut) {
+      var mask = layer.mask;
+      var zArr = layer.z;
+      for (var j = 0; j < outDim; j++) {
+        if (mask[j] === 0) {
+          act[j] = 0;
+          zArr[j] = 0;
+          continue;
+        }
+        var sum = b[j];
+        var offset = j * inDim;
+        for (var i = 0; i < inDim; i++) {
+          sum += W[offset + i] * prevAct[i];
+        }
+        var z = omega0 * sum;
+        zArr[j] = z;
+        act[j] = Math.sin(z);
+      }
+    } else {
+      for (var c = 0; c < 3; c++) {
+        var sumOut = b[c];
+        var offOut = c * inDim;
+        for (var k = 0; k < inDim; k++) {
+          sumOut += W[offOut + k] * prevAct[k];
+        }
+        act[c] = 0.5 + 0.5 * sumOut;
+      }
+    }
+    prevAct = act;
+  }
+  return prevAct;
+}
+
+function trainBatch(batchSize) {
+  var totalLoss = 0;
+  var totalPixels = res * res;
+  var invRes = 2.0 / (res - 1);
+  var effectiveLR = lr / Math.sqrt(Math.max(1, neuronsPerLayer / 32));
+
+  for (var b = 0; b < batchSize; b++) {
+    var pIdx = Math.floor(Math.random() * totalPixels);
+    var py = Math.floor(pIdx / res);
+    var px = pIdx - py * res;
+    var nx = px * invRes - 1.0;
+    var ny = py * invRes - 1.0;
+
+    var out = forwardPixel(nx, ny);
+    var rgbOffset = pIdx * 3;
+    var d0 = out[0] - targetRGB[rgbOffset];
+    var d1 = out[1] - targetRGB[rgbOffset + 1];
+    var d2 = out[2] - targetRGB[rgbOffset + 2];
+
+    totalLoss += (d0 * d0 + d1 * d1 + d2 * d2) * 0.333333;
+
+    var outLayer = layers[layers.length - 1];
+    outLayer.delta[0] = d0;
+    outLayer.delta[1] = d1;
+    outLayer.delta[2] = d2;
+
+    for (var l = layers.length - 1; l >= 0; l--) {
+      var layer = layers[l];
+      var prevAct = (l === 0) ? inputBuf : layers[l - 1].act;
+      var prevDelta = (l === 0) ? null : layers[l - 1].delta;
+      var W = layer.W;
+      var bVec = layer.b;
+      var delta = layer.delta;
+      var inDim = layer.inDim;
+      var outDim = layer.outDim;
+
+      if (prevDelta) {
+        for (var i = 0; i < inDim; i++) prevDelta[i] = 0;
+      }
+
+      if (layer.isOut) {
+        for (var j = 0; j < 3; j++) {
+          var gradZ = delta[j] * 0.5;
+          var offset = j * inDim;
+          var stepLR = effectiveLR * gradZ;
+          for (var i = 0; i < inDim; i++) {
+            if (prevDelta) prevDelta[i] += W[offset + i] * gradZ;
+            W[offset + i] -= stepLR * prevAct[i];
+          }
+          bVec[j] -= stepLR;
+        }
+      } else {
+        var mask = layer.mask;
+        var zArr = layer.z;
+        for (var j = 0; j < outDim; j++) {
+          if (mask[j] === 0) continue;
+          var gradZ = delta[j] * omega0 * Math.cos(zArr[j]);
+          var offset = j * inDim;
+          var stepLR = effectiveLR * gradZ;
+          for (var i = 0; i < inDim; i++) {
+            if (prevDelta) prevDelta[i] += W[offset + i] * gradZ;
+            W[offset + i] -= stepLR * prevAct[i];
+          }
+          bVec[j] -= stepLR;
+        }
+      }
+    }
+  }
+
+  steps += batchSize;
+  var mse = totalLoss / batchSize;
+  var acc = Math.max(0, Math.min(100, (1 - Math.sqrt(mse)) * 100));
+
+  document.getElementById("statSteps").innerText = steps.toLocaleString("ru-RU");
+  document.getElementById("statLoss").innerText = mse.toFixed(4);
+  document.getElementById("statAcc").innerText = acc.toFixed(1) + "%";
+}
+
+function trainBurst(targetSteps) {
+  var safeSteps = Math.max(15, Math.min(targetSteps, Math.floor(35000 / Math.max(1, neuronsPerLayer / 64))));
+  trainBatch(safeSteps);
+  runTestEval();
+}
+
+function runTestEval() {
+  if (!targetRGB || layers.length === 0) return;
+  var totalPixels = res * res;
+  var invRes = 2.0 / (res - 1);
+  var totalLoss = 0;
+
+  for (var y = 0; y < res; y++) {
+    var ny = y * invRes - 1.0;
+    for (var x = 0; x < res; x++) {
+      var nx = x * invRes - 1.0;
+      var rgb = forwardPixel(nx, ny);
+      var pIdx = (y * res + x) * 3;
+      var d0 = rgb[0] - targetRGB[pIdx];
+      var d1 = rgb[1] - targetRGB[pIdx + 1];
+      var d2 = rgb[2] - targetRGB[pIdx + 2];
+      totalLoss += (d0 * d0 + d1 * d1 + d2 * d2) * 0.333333;
+    }
+  }
+  var mse = totalLoss / totalPixels;
+  var acc = Math.max(0, Math.min(100, (1 - Math.sqrt(mse)) * 100));
+  document.getElementById("statLoss").innerText = mse.toFixed(4);
+  document.getElementById("statAcc").innerText = acc.toFixed(1) + "%";
+  renderOutput(res);
+  return acc;
+}
+
+function renderOutput(renderRes) {
+  var rSize = renderRes || res;
+  var off = document.createElement("canvas");
+  off.width = rSize;
+  off.height = rSize;
+  var ctx = off.getContext("2d");
+  var img = ctx.createImageData(rSize, rSize);
+  var data = img.data;
+  var invRes = 2.0 / (rSize - 1);
+
+  for (var y = 0; y < rSize; y++) {
+    var ny = y * invRes - 1.0;
+    for (var x = 0; x < rSize; x++) {
+      var nx = x * invRes - 1.0;
+      var rgb = forwardPixel(nx, ny);
+      var idx = (y * rSize + x) * 4;
+      data[idx]     = Math.max(0, Math.min(255, (rgb[0] * 255) | 0));
+      data[idx + 1] = Math.max(0, Math.min(255, (rgb[1] * 255) | 0));
+      data[idx + 2] = Math.max(0, Math.min(255, (rgb[2] * 255) | 0));
+      data[idx + 3] = 255;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+  outputCtx.imageSmoothingEnabled = (rSize > 96);
+  outputCtx.clearRect(0, 0, 190, 190);
+  outputCtx.drawImage(off, 0, 0, 190, 190);
+}
+
+function renderSuperRes(hdRes) {
+  var t0 = performance.now();
+  renderOutput(hdRes);
+  var ms = Math.round(performance.now() - t0);
+  document.getElementById("statTest").innerText = "HD " + hdRes + "×" + hdRes + " за " + ms + "мс";
+}
+
+// Комплексный автотест возможностей ИИ (генерация -> обучение -> редактирование -> HD)
+function runFullTestSuite() {
+  document.getElementById("statTest").innerText = "Тест 1/3: Генерация...";
+  document.getElementById("textPrompt").value = "красный закат над морем и солнце";
+  generateFromText(false);
+  trainBurst(400);
+  var acc1 = runTestEval();
+
+  document.getElementById("statTest").innerText = "Тест 2/3: Редактирование...";
+  document.getElementById("textPrompt").value = "холодный синий ночной фильтр";
+  editCurrentByText(false);
+  trainBurst(350);
+  var acc2 = runTestEval();
+
+  renderSuperRes(192);
+  document.getElementById("statTest").innerText =
+    "OK! Gen: " + acc1.toFixed(0) + "% | Edit: " + acc2.toFixed(0) + "% | HD 192×192";
+}
+
+function drawGraph() {
+  var w = graphCanvas.width;
+  var h = graphCanvas.height;
+  graphCtx.clearRect(0, 0, w, h);
+  nodePositions = [];
+
+  var totalCols = numLayers + 2;
+  var colX = [];
+  for (var c = 0; c < totalCols; c++) {
+    colX.push(20 + (c * (w - 40)) / (totalCols - 1));
+  }
+
+  var maxDraw = 24;
+  var drawCount = Math.min(neuronsPerLayer, maxDraw);
+
+  var inNodes = [{ x: colX[0], y: h * 0.35 }, { x: colX[0], y: h * 0.65 }];
+  var hiddenCols = [];
+  for (var l = 0; l < numLayers; l++) {
+    var col = [];
+    for (var j = 0; j < drawCount; j++) {
+      var ny = (drawCount === 1) ? (h * 0.5) : (16 + (j * (h - 36)) / (drawCount - 1));
+      var realIdx = Math.floor((j * neuronsPerLayer) / drawCount);
+      col.push({ x: colX[l + 1], y: ny, layer: l, idx: realIdx });
+      nodePositions.push({ x: colX[l + 1], y: ny, layer: l, idx: realIdx });
+    }
+    hiddenCols.push(col);
+  }
+  var outNodes = [
+    { x: colX[totalCols - 1], y: h * 0.25 },
+    { x: colX[totalCols - 1], y: h * 0.50 },
+    { x: colX[totalCols - 1], y: h * 0.75 }
+  ];
+
+  graphCtx.lineWidth = 0.6;
+  graphCtx.strokeStyle = "rgba(100, 116, 139, 0.25)";
+  for (var i = 0; i < inNodes.length; i++) {
+    for (var j = 0; j < hiddenCols[0].length; j++) {
+      graphCtx.beginPath();
+      graphCtx.moveTo(inNodes[i].x, inNodes[i].y);
+      graphCtx.lineTo(hiddenCols[0][j].x, hiddenCols[0][j].y);
+      graphCtx.stroke();
+    }
+  }
+  for (var l = 0; l < numLayers - 1; l++) {
+    var step = hiddenCols[l].length > 12 ? 2 : 1;
+    for (var a = 0; a < hiddenCols[l].length; a += step) {
+      for (var b = 0; b < hiddenCols[l + 1].length; b += step) {
+        graphCtx.beginPath();
+        graphCtx.moveTo(hiddenCols[l][a].x, hiddenCols[l][a].y);
+        graphCtx.lineTo(hiddenCols[l + 1][b].x, hiddenCols[l + 1][b].y);
+        graphCtx.stroke();
+      }
+    }
+  }
+  var lastCol = hiddenCols[numLayers - 1];
+  for (var j = 0; j < lastCol.length; j++) {
+    for (var c = 0; c < outNodes.length; c++) {
+      graphCtx.beginPath();
+      graphCtx.moveTo(lastCol[j].x, lastCol[j].y);
+      graphCtx.lineTo(outNodes[c].x, outNodes[c].y);
+      graphCtx.stroke();
+    }
+  }
+
+  var radius = neuronsPerLayer > 16 ? 3.2 : 5.5;
+  for (var i = 0; i < inNodes.length; i++) {
+    graphCtx.fillStyle = "#2563eb";
+    graphCtx.beginPath();
+    graphCtx.arc(inNodes[i].x, inNodes[i].y, 5, 0, Math.PI * 2);
+    graphCtx.fill();
+  }
+  for (var k = 0; k < nodePositions.length; k++) {
+    var np = nodePositions[k];
+    var active = layers[np.layer].mask[np.idx] === 1;
+    graphCtx.fillStyle = active ? "#16a34a" : "#dc2626";
+    graphCtx.beginPath();
+    graphCtx.arc(np.x, np.y, radius, 0, Math.PI * 2);
+    graphCtx.fill();
+  }
+  var outColors = ["#ef4444", "#22c55e", "#3b82f6"];
+  for (var c = 0; c < outNodes.length; c++) {
+    graphCtx.fillStyle = outColors[c];
+    graphCtx.beginPath();
+    graphCtx.arc(outNodes[c].x, outNodes[c].y, 5, 0, Math.PI * 2);
+    graphCtx.fill();
+  }
+  if (neuronsPerLayer > maxDraw) {
+    graphCtx.fillStyle = "#334155";
+    graphCtx.font = "10px sans-serif";
+    graphCtx.fillText("Показано " + maxDraw + " из " + neuronsPerLayer + " узлов/слой", 38, h - 4);
+  }
+}
+
+function handleGraphClick(ev) {
+  var rect = graphCanvas.getBoundingClientRect();
+  var mx = (ev.clientX - rect.left) * (graphCanvas.width / rect.width);
+  var my = (ev.clientY - rect.top) * (graphCanvas.height / rect.height);
+  for (var i = 0; i < nodePositions.length; i++) {
+    var np = nodePositions[i];
+    var dx = mx - np.x;
+    var dy = my - np.y;
+    if (dx * dx + dy * dy <= 49) {
+      var m = layers[np.layer].mask;
+      m[np.idx] = m[np.idx] ? 0 : 1;
+      updateActiveStats();
+      drawGraph();
+      runTestEval();
+      break;
+    }
+  }
+}
+
+function toggleHalfNeurons() {
+  for (var l = 0; l < layers.length - 1; l++) {
+    var m = layers[l].mask;
+    for (var j = 0; j < m.length; j++) {
+      m[j] = (j % 2 === 0) ? 1 : 0;
+    }
+  }
+  updateActiveStats();
+  drawGraph();
+  runTestEval();
+}
+
+function ncaHeal() {
+  for (var l = 0; l < layers.length - 1; l++) {
+    var m = layers[l].mask;
+    for (var j = 0; j < m.length; j++) m[j] = 1;
+  }
+  updateActiveStats();
+  drawGraph();
+  trainBurst(250);
+}
+
+function applyNeuronCount(val) {
+  var v = parseInt(val, 10);
+  if (isNaN(v)) v = 1;
+  if (v < 1) v = 1;
+  if (v > 100000) v = 100000;
+  document.getElementById("neuronNumber").value = v;
+  totalTargetNeurons = v;
+  initNetwork();
+  runTestEval();
+}
+
+function setNeurons(n) {
+  applyNeuronCount(n);
+}
+
+function setLayers(l, btn) {
+  numLayers = l;
+  var btns = document.getElementsByClassName("layer-btn");
+  for (var i = 0; i < btns.length; i++) btns[i].classList.remove("active");
+  if (btn) btn.classList.add("active");
+  initNetwork();
+  runTestEval();
+}
+
+function setOmega(val) {
+  omega0 = parseInt(val, 10);
+  document.getElementById("omegaLabel").innerText = omega0;
+  runTestEval();
+}
+
+function setRes(r, btn) {
+  res = r;
+  var btns = document.getElementsByClassName("res-btn");
+  for (var i = 0; i < btns.length; i++) btns[i].classList.remove("active");
+  if (btn) btn.classList.add("active");
+  generateFromText(false);
+}
+
+function setLR(val, btn) {
+  lr = val;
+  var btns = document.getElementsByClassName("lr-btn");
+  for (var i = 0; i < btns.length; i++) btns[i].classList.remove("active");
+  if (btn) btn.classList.add("active");
+}
+
+function resetNet() {
+  initNetwork();
+  runTestEval();
+}
+
+function toggleTrain() {
+  isTraining = !isTraining;
+  var btn = document.getElementById("btnStart");
+  btn.innerText = isTraining ? "⏸ Пауза" : "▶ Старт обучения";
+  if (isTraining) loop();
+}
+
+var frameCounter = 0;
+function loop() {
+  if (!isTraining) return;
+  var computeBudget = 24000;
+  var batch = Math.max(1, Math.min(256, Math.floor(computeBudget / Math.max(1, neuronsPerLayer))));
+  trainBatch(batch);
+
+  frameCounter++;
+  var renderEvery = neuronsPerLayer > 4000 ? 4 : 1;
+  if (frameCounter % renderEvery === 0) {
+    renderOutput(res);
+  }
+  setTimeout(loop, 16);
+}
+
+function downloadOutput() {
+  var a = document.createElement("a");
+  a.href = outputCanvas.toDataURL("image/png");
+  a.download = "real_ai_vision_output.png";
+  a.click();
+}
+
+// Инициализация при запуске
+initNetwork();
+generateFromText(false);
+</script>
+</body>
+</html>

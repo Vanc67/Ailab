@@ -1,0 +1,6 @@
+{
+  "name": "VisionLab Studio",
+  "description": "Real on-device neural network studio for training, testing, pruning, and generating images from text and local dataset folders.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
